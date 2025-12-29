@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Bridge Toolkit - User Manual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sunshine: #FFD93D;
+            --coral: #FF6B6B;
+            --ocean: #4ECDC4;
+            --sky: #45B7D1;
+            --lavender: #A66CFF;
+            --mint: #6BCB77;
+            --peach: #FFB574;
+            --rose: #FF8FB1;
+            --cream: #FFF8E7;
+            --deep-purple: #5D3FD3;
+            --warm-orange: #FF7F50;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE8F5 25%, #E8F4FF 50%, #E8FFF0 75%, #FFF8E7 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Cover Section */
+        .cover {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--coral), var(--peach), var(--sunshine), var(--mint), var(--ocean), var(--lavender));
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--deep-purple), var(--coral), var(--sunshine));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .bismillah-translation {
+            font-size: 1rem;
+            color: var(--lavender);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--coral), var(--warm-orange), var(--sunshine));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .cover .subtitle {
+            font-size: 1.3rem;
+            color: var(--ocean);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cover .manual-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--deep-purple), var(--lavender));
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cover .author {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed var(--sunshine);
+        }
+
+        .cover .author p {
+            margin: 0.3rem 0;
+        }
+
+        .cover .author .name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--deep-purple);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 50px rgba(166, 108, 255, 0.1);
+        }
+
+        .toc h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-purple);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, #FFF8F0, #F0F8FF);
+            border-radius: 12px;
+            border-left: 4px solid var(--sunshine);
+            transition: all 0.3s ease;
+        }
+
+        .toc-list li:hover {
+            transform: translateX(10px);
+            border-left-color: var(--coral);
+        }
+
+        .toc-list a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .toc-list .section-num {
+            color: var(--coral);
+            font-weight: 800;
+        }
+
+        /* Main Sections */
+        .section {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 50px rgba(166, 108, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--coral), var(--peach), var(--sunshine), var(--mint), var(--ocean), var(--lavender));
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section h2 .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--sunshine), var(--peach));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(255, 183, 116, 0.4);
+        }
+
+        .section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--deep-purple);
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--sunshine);
+        }
+
+        .section h4 {
+            font-size: 1.1rem;
+            color: var(--coral);
+            margin: 1.5rem 0 0.75rem 0;
+            font-weight: 800;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* Lists */
+        .feature-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, #FFFBF0, white);
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid rgba(255, 217, 61, 0.3);
+        }
+
+        .feature-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .numbered-list {
+            list-style: none;
+            counter-reset: step-counter;
+            margin: 1rem 0;
+        }
+
+        .numbered-list li {
+            padding: 1rem 1rem 1rem 3.5rem;
+            margin: 0.75rem 0;
+            background: linear-gradient(135deg, #FFFBF0, white);
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            counter-increment: step-counter;
+        }
+
+        .numbered-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--ocean), var(--mint));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .check-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .check-list li {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.1), rgba(78, 205, 196, 0.1));
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid rgba(107, 203, 119, 0.3);
+        }
+
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--mint);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* Tables */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .info-table th {
+            background: linear-gradient(135deg, var(--coral), var(--warm-orange));
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .info-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E8E8E8;
+            background: white;
+        }
+
+        .info-table tr:nth-child(even) td {
+            background: #FFFBF5;
+        }
+
+        .info-table tr:hover td {
+            background: rgba(255, 217, 61, 0.1);
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, var(--ocean), var(--mint));
+        }
+
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(166, 108, 255, 0.08), rgba(78, 205, 196, 0.08));
+            border-left: 5px solid var(--lavender);
+            padding: 1.5rem;
+            border-radius: 0 16px 16px 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box.tip {
+            border-left-color: var(--mint);
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.1), rgba(78, 205, 196, 0.1));
+        }
+
+        .highlight-box.warning {
+            border-left-color: var(--sunshine);
+            background: linear-gradient(135deg, rgba(255, 217, 61, 0.15), rgba(255, 183, 116, 0.1));
+        }
+
+        .highlight-box .label {
+            font-weight: 800;
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #FFFBF0, white);
+            border-radius: 16px;
+            border: 2px solid rgba(255, 217, 61, 0.3);
+        }
+
+        .faq-item .question {
+            font-weight: 800;
+            color: var(--coral);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .faq-item .answer {
+            padding-left: 1.75rem;
+            color: var(--text-dark);
+        }
+
+        /* Week Cards */
+        .week-card {
+            background: linear-gradient(135deg, #FFFBF0, white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 5px solid var(--ocean);
+        }
+
+        .week-card h4 {
+            color: var(--deep-purple);
+            margin: 0 0 1rem 0;
+        }
+
+        .week-card:nth-child(odd) {
+            border-left-color: var(--coral);
+        }
+
+        /* About Author */
+        .author-section {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(93, 63, 211, 0.05), rgba(166, 108, 255, 0.05));
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .author-section .author-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+        }
+
+        .author-section p {
+            max-width: 700px;
+            margin: 0.75rem auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 2rem;
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, var(--coral), var(--sunshine), var(--mint), var(--lavender)) 1;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--deep-purple), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .footer-tagline {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral), var(--sunshine), var(--mint));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .section, .cover, .toc {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2.2rem;
+            }
+            .bismillah {
+                font-size: 1.8rem;
+            }
+            .section {
+                padding: 1.5rem;
+            }
+            .section h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Navigation */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--coral), var(--warm-orange));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cover Page -->
+        <div class="cover">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="bismillah-translation">In the Name of Allah, the Most Gracious, the Most Merciful</div>
+            <h1>✨ Trust Bridge Toolkit ✨</h1>
+            <p class="subtitle">Building Collective Strength Through Unity 🤝</p>
+            <div class="manual-badge">📖 USER MANUAL</div>
+            <div class="author">
+                <p>Developed and Compiled by</p>
+                <p class="name">Zaid Adib Ansari</p>
+                <p>The Balanced Middle Path Academy, LLC</p>
+                <p>December 2025</p>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc" id="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul class="toc-list">
+                <li><a href="#section1"><span class="section-num">1.</span> Introduction and Purpose</a></li>
+                <li><a href="#section2"><span class="section-num">2.</span> Getting Started</a></li>
+                <li><a href="#section3"><span class="section-num">3.</span> Understanding the Six Sections</a></li>
+                <li><a href="#section4"><span class="section-num">4.</span> How to Use Each Feature</a></li>
+                <li><a href="#section5"><span class="section-num">5.</span> Facilitator's Guide for Group Sessions</a></li>
+                <li><a href="#section6"><span class="section-num">6.</span> Recommended Implementation Schedule</a></li>
+                <li><a href="#section7"><span class="section-num">7.</span> Troubleshooting and FAQ</a></li>
+                <li><a href="#section8"><span class="section-num">8.</span> About the Author</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <div class="section" id="section1">
+            <h2><span class="icon">🌟</span> 1. Introduction and Purpose</h2>
+            <p>Welcome to the Trust Bridge Toolkit User Manual! This guide will help you navigate and maximize the benefits of this interactive healing and community-building resource.</p>
+
+            <h3>What is the Trust Bridge Toolkit?</h3>
+            <p>The Trust Bridge Toolkit is an interactive HTML-based application designed to help African American Muslims and the broader African American community address historical barriers of self-doubt and mutual distrust. Rather than assigning blame, this toolkit provides practical, compassionate tools for transformation and collective healing.</p>
+
+            <h3>Core Philosophy</h3>
+            <p>This toolkit is built on several foundational principles:</p>
+            <ul class="feature-list">
+                <li><strong>Abundance over Scarcity:</strong> There is enough success for everyone</li>
+                <li><strong>Understanding over Blame:</strong> Historical patterns are survival responses, not character flaws</li>
+                <li><strong>Action over Intention:</strong> Practical tools create real transformation</li>
+                <li><strong>Community over Isolation:</strong> We rise together</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p class="label">💡 Key Insight</p>
+                <p>The "crabs in a barrel" phenomenon isn't a character flaw—it's a survival response born from generations of scarcity and competition for limited resources. When we understand its roots, we can compassionately release it and choose abundance instead.</p>
+            </div>
+        </div>
+
+        <!-- Section 2: Getting Started -->
+        <div class="section" id="section2">
+            <h2><span class="icon">🚀</span> 2. Getting Started</h2>
+
+            <h3>System Requirements</h3>
+            <ul class="check-list">
+                <li>Any modern web browser (Chrome, Firefox, Safari, Edge)</li>
+                <li>Desktop, laptop, tablet, or smartphone</li>
+                <li>No internet connection required after initial download</li>
+            </ul>
+
+            <h3>Opening the Toolkit</h3>
+            <ol class="numbered-list">
+                <li>Locate the downloaded file: <strong>trust_bridge_toolkit.html</strong></li>
+                <li>Double-click the file to open it in your default web browser</li>
+                <li>The toolkit will load with the opening Bismillah and Introduction</li>
+                <li>Use the colorful navigation tabs to explore each section</li>
+            </ol>
+
+            <h3>Navigation Overview</h3>
+            <p>The toolkit features six main sections, accessible via the navigation tabs at the top of the page. Each tab is color-coded and includes an emoji icon for easy identification. Simply click any tab to jump to that section!</p>
+
+            <div class="highlight-box tip">
+                <p class="label">💚 Pro Tip</p>
+                <p>Bookmark the toolkit in your browser for quick access. You can also save it to your home screen on mobile devices for app-like convenience!</p>
+            </div>
+        </div>
+
+        <!-- Section 3: Understanding the Six Sections -->
+        <div class="section" id="section3">
+            <h2><span class="icon">📚</span> 3. Understanding the Six Sections</h2>
+            <p>Here's a complete overview of what each section offers:</p>
+
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Purpose & Contents</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>🌱 Understanding</strong></td>
+                        <td>Explores the roots of community trust challenges including scarcity thinking, historical guardedness, and internalized messages. Reframes "crabs in a barrel" as a survival response with transformation pathways.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📊 Self-Assessment</strong></td>
+                        <td>Interactive sliders measuring five key trust dimensions. Calculates a Trust Readiness Score (Emerging → Developing → Growing → Flourishing) with personalized feedback.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🛠️ Practical Tools</strong></td>
+                        <td>Checklists of Daily, Weekly, and Monthly practices including the 3-Second Pause, Genuine Compliment Practice, Abundance Journaling, Support Circles, and more.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>💫 Affirmations</strong></td>
+                        <td>Rotating carousel of 12 healing affirmations, complete collection cards organized by theme, Islamic wisdom (Hadith), and space for writing personal affirmations.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📝 Action Plan</strong></td>
+                        <td>Structured input fields for weekly and monthly commitments, accountability partner designation, check-in scheduling, and printable action plan generation.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🤝 Community</strong></td>
+                        <td>Guidance for Trust Circles, Book Clubs for Healing, Economic Circles, Skill Sharing Sessions, Sankofa wisdom, and community vision statement creation.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 4: How to Use Each Feature -->
+        <div class="section" id="section4">
+            <h2><span class="icon">⚙️</span> 4. How to Use Each Feature</h2>
+
+            <h3>Interactive Sliders (Self-Assessment) 📊</h3>
+            <p>The self-assessment section contains five interactive sliders that measure your current trust readiness:</p>
+            <ol class="numbered-list">
+                <li>Click and drag the slider handle left or right</li>
+                <li>Watch your score update in real-time (1-10 scale)</li>
+                <li>Your overall Trust Readiness Score calculates automatically</li>
+                <li>Progress levels update dynamically: Emerging 🌱 → Developing → Growing 🌿 → Flourishing 🌸</li>
+            </ol>
+
+            <h3>Checklists (Practical Tools) ✅</h3>
+            <p>The practical tools section features interactive checklists organized by frequency:</p>
+            <ul class="feature-list">
+                <li><strong>Click any checklist item</strong> to mark it as committed</li>
+                <li><strong>Checked items turn green</strong> with a checkmark indicator</li>
+                <li><strong>Click "See My Commitment Level"</strong> for personalized feedback</li>
+                <li><strong>Click again to uncheck</strong> if you need to change your selection</li>
+            </ul>
+
+            <h3>Affirmation Carousel 💫</h3>
+            <p>The affirmations section includes a beautiful rotating carousel:</p>
+            <ul class="feature-list">
+                <li>Click <strong>"Next Affirmation ✨"</strong> to cycle through 12 affirmations</li>
+                <li>Each affirmation fades smoothly to the next</li>
+                <li>Write your own affirmation in the text box below the carousel</li>
+                <li>Click <strong>"Save My Affirmation"</strong> to add it to the rotation</li>
+            </ul>
+
+            <h3>Action Plan Builder 📝</h3>
+            <p>Create your personalized commitment plan:</p>
+            <ul class="feature-list">
+                <li>Type specific, actionable goals in each numbered input field</li>
+                <li>Fill in your accountability partner's name</li>
+                <li>Describe how you'll support each other and when you'll check in</li>
+                <li>Click <strong>"Print My Plan"</strong> to create a physical copy</li>
+                <li>Click <strong>"Save Progress"</strong> to bookmark your work locally</li>
+            </ul>
+
+            <h3>Reflection Boxes ✍️</h3>
+            <p>Throughout the toolkit, you'll find text areas for personal reflection. These are private spaces to:</p>
+            <ul class="check-list">
+                <li>Process your thoughts and emotions</li>
+                <li>Notice patterns in your responses</li>
+                <li>Document insights and breakthroughs</li>
+                <li>Write freely—there are no wrong answers!</li>
+            </ul>
+        </div>
+
+        <!-- Section 5: Facilitator's Guide -->
+        <div class="section" id="section5">
+            <h2><span class="icon">👥</span> 5. Facilitator's Guide for Group Sessions</h2>
+            <p>This toolkit is designed for both individual use and group facilitation. Here's how to lead effective group sessions:</p>
+
+            <h3>Preparing for a Session</h3>
+            <ul class="check-list">
+                <li>Test the toolkit on your device beforehand</li>
+                <li>Prepare a projector or screen share for group viewing</li>
+                <li>Print copies of the Action Plan section for participants</li>
+                <li>Create a safe, judgment-free environment</li>
+                <li>Begin with the Bismillah and a moment of collective intention</li>
+            </ul>
+
+            <h3>Suggested Session Format (90 Minutes)</h3>
+            <table class="info-table schedule-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Activity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>0-10 min</strong></td>
+                        <td>Opening Bismillah, introductions, and setting group intentions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10-25 min</strong></td>
+                        <td>Understanding section: Read and discuss the four transformation cards</td>
+                    </tr>
+                    <tr>
+                        <td><strong>25-40 min</strong></td>
+                        <td>Self-Assessment: Individual reflection (private), then voluntary sharing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>40-55 min</strong></td>
+                        <td>Practical Tools: Group selects 3-5 practices to commit to together</td>
+                    </tr>
+                    <tr>
+                        <td><strong>55-70 min</strong></td>
+                        <td>Affirmations: Read aloud together, discuss which ones resonate most</td>
+                    </tr>
+                    <tr>
+                        <td><strong>70-85 min</strong></td>
+                        <td>Action Plan: Individual completion with accountability partner pairing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>85-90 min</strong></td>
+                        <td>Closing: Group affirmation, dua, next meeting date</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Facilitation Tips</h3>
+            <ul class="feature-list">
+                <li><strong>Honor the non-blaming philosophy</strong> throughout all discussions</li>
+                <li><strong>Validate all experiences</strong> without judgment or comparison</li>
+                <li><strong>Encourage participation</strong> but never force sharing</li>
+                <li><strong>Use the Wisdom Boxes</strong> to ground discussions in deeper principles</li>
+                <li><strong>End with hope</strong> and actionable next steps</li>
+            </ul>
+
+            <div class="highlight-box warning">
+                <p class="label">⚠️ Important Reminder</p>
+                <p>Some participants may have deep wounds around trust and community. Be prepared to hold space compassionately. Consider having mental health resources available if needed.</p>
+            </div>
+        </div>
+
+        <!-- Section 6: Implementation Schedule -->
+        <div class="section" id="section6">
+            <h2><span class="icon">📅</span> 6. Recommended Implementation Schedule</h2>
+            <p>For individual users, here's a suggested 30-day journey through the toolkit:</p>
+
+            <div class="week-card">
+                <h4>🌱 Week 1: Foundation</h4>
+                <ul class="feature-list">
+                    <li><strong>Day 1-2:</strong> Read Understanding section completely, sit with the insights</li>
+                    <li><strong>Day 3:</strong> Complete Self-Assessment honestly, reflect on your scores</li>
+                    <li><strong>Day 4-5:</strong> Select 3 Daily Practices to begin implementing</li>
+                    <li><strong>Day 6-7:</strong> Read one affirmation each morning and evening</li>
+                </ul>
+            </div>
+
+            <div class="week-card">
+                <h4>🌿 Week 2: Practice</h4>
+                <ul class="feature-list">
+                    <li>Continue your 3 Daily Practices consistently</li>
+                    <li>Add 2 Weekly Commitments from the checklist</li>
+                    <li>Begin Abundance Journaling each evening</li>
+                    <li>Notice shifts in your thoughts and reactions</li>
+                </ul>
+            </div>
+
+            <div class="week-card">
+                <h4>🌻 Week 3: Expand</h4>
+                <ul class="feature-list">
+                    <li>Complete the Action Plan section fully</li>
+                    <li>Identify and reach out to an accountability partner</li>
+                    <li>Write your personal affirmation</li>
+                    <li>Try the Bridge Conversation practice</li>
+                </ul>
+            </div>
+
+            <div class="week-card">
+                <h4>🌸 Week 4: Community</h4>
+                <ul class="feature-list">
+                    <li>Explore the Community Building section thoroughly</li>
+                    <li>Complete your Community Vision Statement</li>
+                    <li>Retake Self-Assessment to measure your growth</li>
+                    <li>Consider starting a Trust Circle with others</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box tip">
+                <p class="label">🔄 Ongoing Practice</p>
+                <p>After the initial 30 days, return to the toolkit monthly for reflection and recommitment. Your Trust Readiness Score will continue to grow as you practice these principles!</p>
+            </div>
+        </div>
+
+        <!-- Section 7: FAQ -->
+        <div class="section" id="section7">
+            <h2><span class="icon">❓</span> 7. Troubleshooting and FAQ</h2>
+
+            <div class="faq-item">
+                <p class="question">❓ The toolkit doesn't display correctly on my device.</p>
+                <p class="answer">Try using a different web browser (Chrome, Firefox, or Safari recommended). Ensure your browser is updated to the latest version. The toolkit is responsive but works best on screens wider than 320 pixels.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="question">❓ Can I save my progress?</p>
+                <p class="answer">The "Save Progress" button stores data locally in your browser. For permanent records, use the "Print My Plan" button or take screenshots. You can also copy your reflections to a separate document.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="question">❓ Can I use this toolkit offline?</p>
+                <p class="answer">Yes! Once downloaded, the toolkit works entirely offline. No internet connection is required after the initial download.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="question">❓ Is this toolkit only for Muslims?</p>
+                <p class="answer">While the toolkit includes Islamic wisdom and opens with Bismillah, its core principles of abundance, trust-building, and community healing are universal. It is designed for African American Muslims and the broader African American community.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="question">❓ How do I share this with others?</p>
+                <p class="answer">Share the HTML file directly via email, USB drive, or cloud storage (Google Drive, Dropbox, etc.). The file is self-contained and works on any device with a web browser.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="question">❓ Can I customize the toolkit for my organization?</p>
+                <p class="answer">For organizational licensing and customization inquiries, please contact The Balanced Middle Path Academy, LLC.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="question">❓ The sliders or checkboxes aren't responding.</p>
+                <p class="answer">Ensure JavaScript is enabled in your browser. Try refreshing the page. If issues persist, try a different browser or device.</p>
+            </div>
+        </div>
+
+        <!-- Section 8: About the Author -->
+        <div class="section" id="section8">
+            <h2><span class="icon">✍️</span> 8. About the Author</h2>
+
+            <div class="author-section">
+                <p class="author-name">Zaid Adib Ansari</p>
+                <p>Zaid Adib Ansari is the <strong>Founder of The Balanced Middle Path Academy, LLC</strong> and <strong>Principal Consultant at Balanced Middle Path Solutions (BMPS)</strong>. With over 30 years of experience in higher education across international contexts including the United States, UAE, and Egypt, he brings a unique perspective to community development and healing.</p>
+                
+                <p>He holds advanced degrees in <strong>Criminology and Policy Science</strong> and has served in senior leadership roles including <strong>Acting Campus Vice President at George Mason University UAE</strong> and <strong>Executive Director of Institutional Research at American University in Cairo</strong>.</p>
+                
+                <p>Zaid is the author of <strong><em>"Cracked Mirrors: Emmett Till to Barack Obama and My Path to Authentic Islam"</em></strong>, a memoir exploring race, identity, and spiritual transformation in America.</p>
+                
+                <p>As a practicing Muslim, he integrates Islamic principles into his work, believing that authentic faith and community building go hand in hand. The Trust Bridge Toolkit represents his commitment to creating practical resources for collective healing and empowerment.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-logo">✨ The Balanced Middle Path Academy, LLC ✨</div>
+            <p>Developed and Compiled by Zaid Adib Ansari</p>
+            <p>December 2025</p>
+            <p class="footer-tagline">Building bridges, not barriers. Together we rise! 🌅🤝💫</p>
+        </footer>
+    </div>
+
+    <button class="back-to-top" onclick="scrollToTop()" title="Back to Top">↑</button>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/hide back to top button
+        window.addEventListener('scroll', () => {
+            const btn = document.querySelector('.back-to-top');
+            if (window.scrollY > 500) {
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+            } else {
+                btn.style.opacity = '0';
+                btn.style.pointerEvents = 'none';
+            }
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-list a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
